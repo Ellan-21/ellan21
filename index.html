@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>CNP Veículos</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+:root{--laranja:#E87722;--laranja-escuro:#C45E0A;--laranja-claro:#FFF3E8;--branco:#fff;--cinza:#f5f5f5;--cinza-texto:#555;--cinza-borda:#e0e0e0;--texto:#222}
+body{background:#fff;color:var(--texto)}
+a{text-decoration:none;color:inherit}
+
+nav{background:var(--branco);border-bottom:2px solid var(--laranja);position:sticky;top:0;z-index:100;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.logo{font-size:1.5rem;font-weight:700;color:var(--laranja);letter-spacing:1px}
+.logo span{color:var(--texto)}
+nav ul{list-style:none;display:flex;gap:2rem}
+nav ul li a{font-size:.95rem;font-weight:500;color:var(--cinza-texto);transition:color .2s}
+nav ul li a:hover{color:var(--laranja)}
+.nav-wpp{background:var(--laranja);color:#fff!important;padding:.45rem 1.1rem;border-radius:6px;font-weight:600!important}
+.nav-wpp:hover{background:var(--laranja-escuro)!important;color:#fff!important}
+
+.hero{background:linear-gradient(135deg,#1a1a1a 60%,#2d1800 100%);color:#fff;padding:5rem 2rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:340px;height:340px;background:var(--laranja);opacity:.12;border-radius:50%}
+.hero-badge{display:inline-block;background:var(--laranja);color:#fff;font-size:.8rem;font-weight:600;padding:.3rem .9rem;border-radius:20px;margin-bottom:1rem;letter-spacing:.5px}
+.hero h1{font-size:2.8rem;font-weight:700;line-height:1.2;margin-bottom:1rem}
+.hero h1 span{color:var(--laranja)}
+.hero p{font-size:1.1rem;color:#ccc;margin-bottom:2rem;max-width:560px;margin-left:auto;margin-right:auto}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-laranja{background:var(--laranja);color:#fff;padding:.85rem 2rem;border-radius:8px;font-weight:600;font-size:1rem;border:none;cursor:pointer;transition:background .2s}
+.btn-laranja:hover{background:var(--laranja-escuro)}
+.btn-outline{background:transparent;color:#fff;padding:.85rem 2rem;border-radius:8px;font-weight:600;font-size:1rem;border:2px solid rgba(255,255,255,.4);cursor:pointer;transition:all .2s}
+.btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.hero-stats{display:flex;justify-content:center;gap:3rem;margin-top:3rem;flex-wrap:wrap}
+.stat{text-align:center}
+.stat .num{font-size:2rem;font-weight:700;color:var(--laranja)}
+.stat .label{font-size:.85rem;color:#aaa;margin-top:.2rem}
+
+section{padding:4rem 2rem}
+.section-title{text-align:center;margin-bottom:2.5rem}
+.section-title h2{font-size:2rem;font-weight:700;color:var(--texto)}
+.section-title p{color:var(--cinza-texto);margin-top:.5rem;font-size:1rem}
+.section-title .linha{width:50px;height:4px;background:var(--laranja);margin:.8rem auto 0;border-radius:2px}
+
+.servicos{background:var(--cinza)}
+.servicos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;max-width:900px;margin:0 auto}
+.servico-card{background:#fff;border-radius:12px;padding:2rem 1.5rem;text-align:center;border:1.5px solid var(--cinza-borda);transition:transform .2s,border-color .2s}
+.servico-card:hover{transform:translateY(-4px);border-color:var(--laranja)}
+.servico-icon{font-size:2.2rem;margin-bottom:1rem}
+.servico-card h3{font-size:1.1rem;font-weight:600;margin-bottom:.5rem;color:var(--texto)}
+.servico-card p{font-size:.88rem;color:var(--cinza-texto);line-height:1.6}
+
+.estoque{background:#fff}
+.filtros{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;margin-bottom:2rem}
+.filtro-btn{background:#fff;border:1.5px solid var(--cinza-borda);padding:.45rem 1.1rem;border-radius:20px;font-size:.88rem;cursor:pointer;transition:all .2s;font-weight:500;color:var(--cinza-texto)}
+.filtro-btn:hover,.filtro-btn.ativo{background:var(--laranja);color:#fff;border-color:var(--laranja)}
+.veiculos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;max-width:1100px;margin:0 auto}
+.veiculo-card{background:#fff;border-radius:12px;border:1.5px solid var(--cinza-borda);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.veiculo-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(232,119,34,.15)}
+.veiculo-img-wrap{position:relative;height:190px;background:#f0f0f0;overflow:hidden;cursor:pointer}
+.veiculo-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.veiculo-img-wrap:hover img{transform:scale(1.04)}
+.veiculo-img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3rem;color:#ccc}
+.veiculo-badge{position:absolute;top:10px;left:10px;background:var(--laranja);color:#fff;font-size:.72rem;font-weight:700;padding:.25rem .65rem;border-radius:4px;letter-spacing:.5px;z-index:2}
+.foto-count{position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,.55);color:#fff;font-size:.75rem;padding:.2rem .55rem;border-radius:10px;z-index:2}
+.veiculo-info{padding:1.1rem 1.2rem}
+.veiculo-nome{font-size:1.05rem;font-weight:700;margin-bottom:.3rem;color:var(--texto)}
+.veiculo-detalhes{display:flex;gap:1rem;font-size:.8rem;color:var(--cinza-texto);margin-bottom:.8rem;flex-wrap:wrap}
+.veiculo-preco{font-size:1.4rem;font-weight:700;color:var(--laranja);margin-bottom:.9rem}
+.btn-interesse{width:100%;background:var(--laranja);color:#fff;border:none;padding:.7rem;border-radius:8px;font-weight:600;font-size:.9rem;cursor:pointer;transition:background .2s}
+.btn-interesse:hover{background:var(--laranja-escuro)}
+.btn-excluir{width:100%;background:#fff;color:#c00;border:1.5px solid #f0c0c0;padding:.5rem;border-radius:8px;font-weight:600;font-size:.82rem;cursor:pointer;margin-top:.5rem;transition:all .2s}
+.btn-excluir:hover{background:#fff0f0}
+.sem-veiculos{text-align:center;padding:3rem;color:var(--cinza-texto);grid-column:1/-1}
+
+.admin-toggle{text-align:center;margin-top:2.5rem}
+.btn-admin{background:transparent;border:1.5px solid var(--cinza-borda);color:var(--cinza-texto);padding:.55rem 1.3rem;border-radius:8px;cursor:pointer;font-size:.88rem;transition:all .2s}
+.btn-admin:hover{border-color:var(--laranja);color:var(--laranja)}
+.admin-panel{background:var(--laranja-claro);border:1.5px solid #f0c090;border-radius:12px;padding:1.8rem;margin-top:1.5rem;max-width:700px;margin-left:auto;margin-right:auto;display:none}
+.admin-panel.aberto{display:block}
+.admin-panel h3{font-size:1.05rem;font-weight:700;margin-bottom:1.2rem;color:var(--laranja-escuro)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem}
+.form-row.full{grid-template-columns:1fr}
+.form-row input,.form-row select,.form-row textarea{padding:.6rem .85rem;border:1.5px solid #ddd;border-radius:8px;font-size:.9rem;background:#fff;color:var(--texto);width:100%}
+.form-row textarea{resize:vertical;min-height:70px}
+.form-row input:focus,.form-row select:focus,.form-row textarea:focus{outline:none;border-color:var(--laranja)}
+.fotos-preview{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem}
+.foto-thumb-admin{width:64px;height:48px;object-fit:cover;border-radius:6px;border:1.5px solid var(--cinza-borda)}
+.btn-add{background:var(--laranja);color:#fff;border:none;padding:.7rem 1.5rem;border-radius:8px;font-weight:600;cursor:pointer;font-size:.9rem;transition:background .2s}
+.btn-add:hover{background:var(--laranja-escuro)}
+.admin-info{font-size:.78rem;color:#a06010;margin-top:.8rem}
+
+/* LIGHTBOX */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:999;align-items:center;justify-content:center;flex-direction:column}
+.lightbox.aberto{display:flex}
+.lightbox-img-wrap{position:relative;max-width:90vw;max-height:75vh;display:flex;align-items:center;justify-content:center}
+.lightbox img{max-width:88vw;max-height:70vh;object-fit:contain;border-radius:10px}
+.lightbox-nome{color:#fff;font-size:1.1rem;font-weight:600;margin-bottom:.8rem;text-align:center}
+.lightbox-counter{color:#aaa;font-size:.85rem;margin-top:.6rem}
+.lb-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.15);border:none;color:#fff;font-size:1.8rem;width:44px;height:44px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.lb-btn:hover{background:rgba(255,255,255,.3)}
+.lb-prev{left:-52px}
+.lb-next{right:-52px}
+.lb-close{position:fixed;top:1.2rem;right:1.5rem;background:rgba(255,255,255,.15);border:none;color:#fff;font-size:1.4rem;width:40px;height:40px;border-radius:50%;cursor:pointer}
+.lb-close:hover{background:rgba(255,255,255,.3)}
+.lb-thumbnails{display:flex;gap:.5rem;margin-top:.8rem;flex-wrap:wrap;justify-content:center;max-width:90vw}
+.lb-thumb{width:54px;height:40px;object-fit:cover;border-radius:5px;cursor:pointer;opacity:.55;border:2px solid transparent;transition:all .2s}
+.lb-thumb.ativo{opacity:1;border-color:var(--laranja)}
+
+.diferenciais{background:var(--cinza)}
+.dif-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem;max-width:900px;margin:0 auto}
+.dif-item{background:#fff;border-radius:10px;padding:1.5rem;text-align:center;border:1.5px solid var(--cinza-borda)}
+.dif-icon{font-size:1.8rem;margin-bottom:.7rem}
+.dif-item h4{font-size:.95rem;font-weight:600;margin-bottom:.4rem}
+.dif-item p{font-size:.82rem;color:var(--cinza-texto);line-height:1.5}
+
+.contato{background:#1a1a1a;color:#fff;text-align:center}
+.contato .section-title h2{color:#fff}
+.contato .section-title p{color:#aaa}
+.wpp-btn-big{display:inline-flex;align-items:center;gap:.8rem;background:#25D366;color:#fff;padding:1rem 2.5rem;border-radius:10px;font-size:1.1rem;font-weight:700;border:none;cursor:pointer;transition:background .2s;margin-top:1rem}
+.wpp-btn-big:hover{background:#1da851}
+.wpp-icon{width:26px;height:26px;fill:#fff}
+.contato-infos{display:flex;justify-content:center;gap:3rem;margin-top:2.5rem;flex-wrap:wrap}
+.ci{font-size:.9rem;color:#aaa}
+.ci strong{display:block;color:#fff;margin-bottom:.2rem;font-size:1rem}
+
+footer{background:#111;color:#666;text-align:center;padding:1.2rem;font-size:.82rem}
+footer span{color:var(--laranja)}
+
+.wpp-float{position:fixed;bottom:1.5rem;right:1.5rem;z-index:998;background:#25D366;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(37,211,102,.4);cursor:pointer;transition:transform .2s}
+.wpp-float:hover{transform:scale(1.1)}
+.wpp-float svg{width:32px;height:32px;fill:#fff}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">CNP <span>Veículos</span></div>
+  <ul>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#estoque">Estoque</a></li>
+    <li><a href="#diferenciais">Sobre nós</a></li>
+    <li><a href="#contato">Contato</a></li>
+    <li><a href="https://wa.me/5544991384913?text=Olá! Vi o site da CNP Veículos e gostaria de mais informações." class="nav-wpp" target="_blank">WhatsApp</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">🚗 A sua loja de confiança</div>
+  <h1>Encontre o veículo<br><span>perfeito para você</span></h1>
+  <p>Compra, venda, troca e financiamento com as melhores condições do mercado. Venha nos visitar!</p>
+  <div class="hero-btns">
+    <button class="btn-laranja" onclick="document.getElementById('estoque').scrollIntoView({behavior:'smooth'})">Ver estoque</button>
+    <a href="https://wa.me/5544991384913?text=Olá! Quero saber mais sobre os veículos da CNP Veículos." target="_blank"><button class="btn-outline">Falar no WhatsApp</button></a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="num" id="stat-qtd">0</div><div class="label">Veículos em estoque</div></div>
+    <div class="stat"><div class="num">100%</div><div class="label">Satisfação garantida</div></div>
+    <div class="stat"><div class="num">+5 anos</div><div class="label">No mercado</div></div>
+  </div>
+</section>
+
+<section class="servicos" id="servicos">
+  <div class="section-title">
+    <h2>Nossos Serviços</h2>
+    <p>Tudo o que você precisa em um só lugar</p>
+    <div class="linha"></div>
+  </div>
+  <div class="servicos-grid">
+    <div class="servico-card"><div class="servico-icon">🛒</div><h3>Compra</h3><p>Quer se desfazer do seu veículo? Avaliamos na hora com o melhor preço do mercado.</p></div>
+    <div class="servico-card"><div class="servico-icon">🚙</div><h3>Venda</h3><p>Amplo estoque de veículos seminovos e usados com procedência verificada.</p></div>
+    <div class="servico-card"><div class="servico-icon">🔄</div><h3>Troca</h3><p>Troque seu carro com facilidade. Avaliação justa e processo rápido e descomplicado.</p></div>
+    <div class="servico-card"><div class="servico-icon">💳</div><h3>Financiamento</h3><p>Parcelas que cabem no seu bolso. Trabalhamos com os melhores bancos do mercado.</p></div>
+  </div>
+</section>
+
+<section class="estoque" id="estoque">
+  <div class="section-title">
+    <h2>Nosso Estoque</h2>
+    <p>Veículos selecionados com qualidade e procedência garantida</p>
+    <div class="linha"></div>
+  </div>
+  <div style="max-width:480px;margin:0 auto 1.5rem;position:relative">
+    <input type="text" id="busca-input" placeholder="🔍 Buscar veículo por nome, marca ou modelo..." oninput="renderVeiculos()" style="width:100%;padding:.7rem 1rem .7rem 1rem;border:1.5px solid var(--cinza-borda);border-radius:30px;font-size:.95rem;color:var(--texto);outline:none;transition:border-color .2s"/>
+    <button onclick="document.getElementById('busca-input').value='';renderVeiculos()" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1rem;color:#aaa">✕</button>
+  </div>
+  <div class="filtros">
+    <button class="filtro-btn ativo" onclick="filtrar('todos',this)">Todos</button>
+    <button class="filtro-btn" onclick="filtrar('hatch',this)">Hatch</button>
+    <button class="filtro-btn" onclick="filtrar('sedan',this)">Sedan</button>
+    <button class="filtro-btn" onclick="filtrar('suv',this)">SUV</button>
+    <button class="filtro-btn" onclick="filtrar('pickup',this)">Pickup</button>
+  </div>
+  <div class="veiculos-grid" id="veiculos-grid"></div>
+  <div class="admin-toggle">
+    <button class="btn-admin" onclick="toggleAdmin()">⚙️ Gerenciar estoque</button>
+  </div>
+  <div class="admin-panel" id="admin-panel">
+    <h3>Adicionar veículo ao estoque</h3>
+    <div class="form-row">
+      <input type="text" id="v-nome" placeholder="Nome do veículo (ex: HB20 1.0 Sense)"/>
+      <input type="number" id="v-ano" placeholder="Ano (ex: 2021)"/>
+    </div>
+    <div class="form-row">
+      <input type="text" id="v-km" placeholder="KM (ex: 45.000)"/>
+      <input type="text" id="v-preco" placeholder="Preço (ex: 65900)"/>
+    </div>
+    <div class="form-row">
+      <select id="v-tipo">
+        <option value="hatch">Hatch</option>
+        <option value="sedan">Sedan</option>
+        <option value="suv">SUV</option>
+        <option value="pickup">Pickup</option>
+      </select>
+      <input type="text" id="v-cor" placeholder="Cor (ex: Branco Pérola)"/>
+    </div>
+    <div class="form-row full">
+      <textarea id="v-fotos" placeholder="URLs das fotos (uma por linha — até 10 fotos por veículo)"></textarea>
+    </div>
+    <div class="fotos-preview" id="fotos-preview"></div>
+    <p class="admin-info">💡 Cole URLs de imagens (uma por linha). Ex: https://site.com/foto.jpg</p>
+    <br/>
+    <button class="btn-add" onclick="adicionarVeiculo()">+ Adicionar veículo</button>
+  </div>
+</section>
+
+<section class="diferenciais" id="diferenciais">
+  <div class="section-title">
+    <h2>Por que escolher a CNP?</h2>
+    <p>Nossa missão é oferecer a melhor experiência na compra do seu veículo</p>
+    <div class="linha"></div>
+  </div>
+  <div class="dif-grid">
+    <div class="dif-item"><div class="dif-icon">✅</div><h4>Procedência garantida</h4><p>Todos os veículos com documentação verificada e histórico completo.</p></div>
+    <div class="dif-item"><div class="dif-icon">💬</div><h4>Atendimento humano</h4><p>Sem robôs. Fale diretamente com nossa equipe pelo WhatsApp.</p></div>
+    <div class="dif-item"><div class="dif-icon">🏦</div><h4>Melhores bancos</h4><p>Financiamento com as melhores taxas do mercado para seu perfil.</p></div>
+    <div class="dif-item"><div class="dif-icon">🤝</div><h4>Negociação justa</h4><p>Avaliação honesta na troca ou compra do seu veículo atual.</p></div>
+  </div>
+</section>
+
+<section class="contato" id="contato">
+  <div class="section-title">
+    <h2>Fale com a gente</h2>
+    <p>Estamos prontos para te atender agora mesmo</p>
+    <div class="linha"></div>
+  </div>
+  <a href="https://wa.me/5544991384913?text=Olá! Vi o site da CNP Veículos e gostaria de mais informações." target="_blank">
+    <button class="wpp-btn-big">
+      <svg class="wpp-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chamar no WhatsApp
+    </button>
+  </a>
+  <div class="contato-infos">
+    <div class="ci"><strong>📱 WhatsApp</strong>(44) 99138-4913</div>
+    <div class="ci"><strong>📍 Cidade</strong>Paranavaí - PR</div>
+    <div class="ci"><strong>🕐 Horário</strong>Seg–Sáb, 8h às 18h</div>
+  </div>
+</section>
+
+<footer><p>© 2025 <span>CNP Veículos</span> — Todos os direitos reservados</p></footer>
+
+<a href="https://wa.me/5544991384913?text=Olá! Vi o site da CNP Veículos e gostaria de mais informações." target="_blank">
+  <div class="wpp-float">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </div>
+</a>
+
+<!-- MODAL EDIÇÃO -->
+<div class="modal-overlay" id="modal-edicao" onclick="fecharModal(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="document.getElementById('modal-edicao').classList.remove('aberto')">✕</button>
+    <h3>✏️ Editar veículo</h3>
+    <input type="hidden" id="edit-id"/>
+    <div class="form-row">
+      <input type="text" id="edit-nome" placeholder="Nome do veículo"/>
+      <input type="number" id="edit-ano" placeholder="Ano"/>
+    </div>
+    <div class="form-row">
+      <input type="text" id="edit-km" placeholder="KM"/>
+      <input type="text" id="edit-preco" placeholder="Preço"/>
+    </div>
+    <div class="form-row">
+      <select id="edit-tipo">
+        <option value="hatch">Hatch</option>
+        <option value="sedan">Sedan</option>
+        <option value="suv">SUV</option>
+        <option value="pickup">Pickup</option>
+      </select>
+      <input type="text" id="edit-cor" placeholder="Cor"/>
+    </div>
+    <div class="form-row full">
+      <textarea id="edit-fotos" placeholder="URLs das fotos (uma por linha)" style="min-height:80px"></textarea>
+    </div>
+    <div class="fotos-preview" id="edit-fotos-preview"></div>
+    <br/>
+    <button class="btn-salvar" onclick="salvarEdicao()">💾 Salvar alterações</button>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="lbClickFora(event)">
+  <button class="lb-close" onclick="fecharLb()">✕</button>
+  <div class="lightbox-nome" id="lb-nome"></div>
+  <div class="lightbox-img-wrap">
+    <button class="lb-btn lb-prev" onclick="lbNav(-1)">&#8249;</button>
+    <img id="lb-img" src="" alt=""/>
+    <button class="lb-btn lb-next" onclick="lbNav(1)">&#8250;</button>
+  </div>
+  <div class="lightbox-counter" id="lb-counter"></div>
+  <div class="lb-thumbnails" id="lb-thumbnails"></div>
+</div>
+
+<script>
+const WPP = '5544991384913';
+const STORAGE_KEY = 'cnp_veiculos_estoque';
+let filtroAtivo = 'todos';
+let lbFotos = [], lbIdx = 0;
+
+const veiculosPadrao = [
+  {id:1,nome:'Hyundai HB20 Sense',ano:2022,km:'38.000',preco:'72900',tipo:'hatch',cor:'Branco Pérola',fotos:[]},
+  {id:2,nome:'Volkswagen Polo Track',ano:2023,km:'22.500',preco:'85500',tipo:'hatch',cor:'Prata',fotos:[]},
+  {id:3,nome:'Toyota Corolla XEi',ano:2021,km:'55.000',preco:'129900',tipo:'sedan',cor:'Preto',fotos:[]},
+  {id:4,nome:'Jeep Renegade Sport',ano:2022,km:'41.000',preco:'112000',tipo:'suv',cor:'Branco',fotos:[]},
+  {id:5,nome:'Fiat Toro Freedom',ano:2021,km:'67.000',preco:'118900',tipo:'pickup',cor:'Cinza',fotos:[]},
+  {id:6,nome:'Chevrolet Onix Plus LT',ano:2023,km:'18.000',preco:'94500',tipo:'sedan',cor:'Vermelho',fotos:[]},
+];
+
+function carregarEstoque(){
+  try{
+    const s = window.storage;
+    if(s) return null;
+  }catch(e){}
+  return null;
+}
+
+let veiculos = veiculosPadrao;
+
+async function initEstoque(){
+  try{
+    const r = await window.storage.get(STORAGE_KEY);
+    if(r && r.value){
+      const parsed = JSON.parse(r.value);
+      if(Array.isArray(parsed) && parsed.length) veiculos = parsed;
+    }
+  }catch(e){
+    veiculos = veiculosPadrao;
+  }
+  renderVeiculos();
+}
+
+async function salvarEstoque(){
+  try{
+    await window.storage.set(STORAGE_KEY, JSON.stringify(veiculos));
+  }catch(e){}
+}
+
+function fmt(v){return 'R$ '+Number(v).toLocaleString('pt-BR')+',00'}
+
+function renderVeiculos(){
+  const grid = document.getElementById('veiculos-grid');
+  const busca = (document.getElementById('busca-input')||{value:''}).value.toLowerCase().trim();
+  const lista = veiculos.filter(v=>{
+    const porTipo = filtroAtivo==='todos' || v.tipo===filtroAtivo;
+    const porBusca = !busca || v.nome.toLowerCase().includes(busca) || v.cor.toLowerCase().includes(busca) || String(v.ano).includes(busca);
+    return porTipo && porBusca;
+  });
+  document.getElementById('stat-qtd').textContent = veiculos.length;
+  if(!lista.length){grid.innerHTML='<div class="sem-veiculos">Nenhum veículo encontrado. Tente outro termo ou filtro.</div>';return;}
+  grid.innerHTML = lista.map(v=>{
+    const fotos = v.fotos||[];
+    const imgHtml = fotos.length
+      ? `<img src="${fotos[0]}" alt="${v.nome}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+         <div class="veiculo-img-placeholder" style="display:none">🚗</div>`
+      : `<div class="veiculo-img-placeholder">🚗</div>`;
+    const cntBadge = fotos.length>1 ? `<span class="foto-count">📷 ${fotos.length}</span>` : '';
+    return `
+    <div class="veiculo-card">
+      <div class="veiculo-img-wrap" onclick="abrirGaleria(${v.id})" title="${fotos.length>1?'Ver galeria de fotos':''}">
+        ${imgHtml}
+        <span class="veiculo-badge">${v.tipo.toUpperCase()}</span>
+        ${cntBadge}
+      </div>
+      <div class="veiculo-info">
+        <div class="veiculo-nome">${v.nome}</div>
+        <div class="veiculo-detalhes">
+          <span>📅 ${v.ano}</span>
+          <span>📍 ${v.km} km</span>
+          <span>🎨 ${v.cor}</span>
+        </div>
+        <div class="veiculo-preco">${fmt(v.preco)}</div>
+        <button class="btn-interesse" onclick="interesseWpp('${v.nome}','${v.ano}','${v.km}','${fmt(v.preco)}')">💬 Tenho interesse</button>
+        <div style="display:flex;gap:.5rem;margin-top:.5rem">
+          <button class="btn-excluir" style="flex:1" onclick="excluirVeiculo(${v.id})">🗑️ Remover</button>
+          <button class="btn-excluir" style="flex:1;color:#a06010;border-color:#f0d890" onclick="abrirEdicao(${v.id})">✏️ Editar</button>
+        </div>
+      </div>
+    </div>`
+  }).join('');
+}
+
+function abrirGaleria(id){
+  const v = veiculos.find(x=>x.id===id);
+  if(!v) return;
+  const fotos = v.fotos||[];
+  if(!fotos.length) return;
+  lbFotos = fotos;
+  lbIdx = 0;
+  document.getElementById('lb-nome').textContent = v.nome;
+  atualizarLb();
+  document.getElementById('lightbox').classList.add('aberto');
+}
+
+function atualizarLb(){
+  document.getElementById('lb-img').src = lbFotos[lbIdx];
+  document.getElementById('lb-counter').textContent = (lbIdx+1)+' / '+lbFotos.length;
+  const thumbs = document.getElementById('lb-thumbnails');
+  thumbs.innerHTML = lbFotos.map((f,i)=>`<img class="lb-thumb${i===lbIdx?' ativo':''}" src="${f}" onclick="lbGoTo(${i})" alt="foto ${i+1}"/>`).join('');
+  document.querySelector('.lb-prev').style.display = lbFotos.length>1?'flex':'none';
+  document.querySelector('.lb-next').style.display = lbFotos.length>1?'flex':'none';
+}
+
+function lbNav(d){lbIdx=(lbIdx+d+lbFotos.length)%lbFotos.length;atualizarLb()}
+function lbGoTo(i){lbIdx=i;atualizarLb()}
+function fecharLb(){document.getElementById('lightbox').classList.remove('aberto')}
+function lbClickFora(e){if(e.target.id==='lightbox') fecharLb()}
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('lightbox').classList.contains('aberto')) return;
+  if(e.key==='ArrowLeft') lbNav(-1);
+  if(e.key==='ArrowRight') lbNav(1);
+  if(e.key==='Escape') fecharLb();
+});
+
+function interesseWpp(nome,ano,km,preco){
+  const msg = encodeURIComponent(`Olá! Vi o site da CNP Veículos e tenho interesse no *${nome} ${ano}* com ${km} km por ${preco}. Poderia me dar mais informações?`);
+  window.open(`https://wa.me/${WPP}?text=${msg}`,'_blank');
+}
+
+function filtrar(tipo,btn){
+  filtroAtivo=tipo;
+  document.querySelectorAll('.filtro-btn').forEach(b=>b.classList.remove('ativo'));
+  btn.classList.add('ativo');
+  renderVeiculos();
+}
+
+function toggleAdmin(){
+  document.getElementById('admin-panel').classList.toggle('aberto');
+}
+
+document.getElementById('v-fotos').addEventListener('input',function(){
+  const urls = this.value.split('\n').map(u=>u.trim()).filter(Boolean);
+  const prev = document.getElementById('fotos-preview');
+  prev.innerHTML = urls.slice(0,10).map(u=>`<img class="foto-thumb-admin" src="${u}" onerror="this.style.opacity='.2'" alt=""/>`).join('');
+});
+
+async function adicionarVeiculo(){
+  const nome = document.getElementById('v-nome').value.trim();
+  const ano = document.getElementById('v-ano').value.trim();
+  const km = document.getElementById('v-km').value.trim();
+  const preco = document.getElementById('v-preco').value.trim();
+  const tipo = document.getElementById('v-tipo').value;
+  const cor = document.getElementById('v-cor').value.trim();
+  const fotosRaw = document.getElementById('v-fotos').value.split('\n').map(u=>u.trim()).filter(Boolean).slice(0,10);
+  if(!nome||!ano||!km||!preco){alert('Preencha ao menos nome, ano, km e preço.');return;}
+  veiculos.unshift({id:Date.now(),nome,ano,km,preco,tipo,cor,fotos:fotosRaw});
+  await salvarEstoque();
+  renderVeiculos();
+  ['v-nome','v-ano','v-km','v-preco','v-cor','v-fotos'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('fotos-preview').innerHTML='';
+  alert('Veículo adicionado e salvo com sucesso!');
+}
+
+async function excluirVeiculo(id){
+  if(!confirm('Remover este veículo do estoque?')) return;
+  veiculos = veiculos.filter(v=>v.id!==id);
+  await salvarEstoque();
+  renderVeiculos();
+}
+
+function abrirEdicao(id){
+  const v = veiculos.find(x=>x.id===id);
+  if(!v) return;
+  document.getElementById('edit-id').value = id;
+  document.getElementById('edit-nome').value = v.nome;
+  document.getElementById('edit-ano').value = v.ano;
+  document.getElementById('edit-km').value = v.km;
+  document.getElementById('edit-preco').value = v.preco;
+  document.getElementById('edit-tipo').value = v.tipo;
+  document.getElementById('edit-cor').value = v.cor;
+  const fotos = v.fotos||[];
+  document.getElementById('edit-fotos').value = fotos.join('\n');
+  document.getElementById('edit-fotos-preview').innerHTML = fotos.map(u=>`<img class="foto-thumb-admin" src="${u}" onerror="this.style.opacity='.2'" alt=""/>`).join('');
+  document.getElementById('modal-edicao').classList.add('aberto');
+}
+
+document.getElementById('edit-fotos').addEventListener('input',function(){
+  const urls = this.value.split('\n').map(u=>u.trim()).filter(Boolean);
+  document.getElementById('edit-fotos-preview').innerHTML = urls.slice(0,10).map(u=>`<img class="foto-thumb-admin" src="${u}" onerror="this.style.opacity='.2'" alt=""/>`).join('');
+});
+
+async function salvarEdicao(){
+  const id = Number(document.getElementById('edit-id').value);
+  const idx = veiculos.findIndex(v=>v.id===id);
+  if(idx===-1) return;
+  const nome = document.getElementById('edit-nome').value.trim();
+  const ano = document.getElementById('edit-ano').value.trim();
+  const km = document.getElementById('edit-km').value.trim();
+  const preco = document.getElementById('edit-preco').value.trim();
+  if(!nome||!ano||!km||!preco){alert('Preencha ao menos nome, ano, km e preço.');return;}
+  veiculos[idx] = {
+    ...veiculos[idx],
+    nome, ano, km, preco,
+    tipo: document.getElementById('edit-tipo').value,
+    cor: document.getElementById('edit-cor').value.trim(),
+    fotos: document.getElementById('edit-fotos').value.split('\n').map(u=>u.trim()).filter(Boolean).slice(0,10)
+  };
+  await salvarEstoque();
+  renderVeiculos();
+  document.getElementById('modal-edicao').classList.remove('aberto');
+  alert('Veículo atualizado com sucesso!');
+}
+
+function fecharModal(e){if(e.target.id==='modal-edicao') document.getElementById('modal-edicao').classList.remove('aberto')}
+
+
+</script>
+</body>
+</html>
